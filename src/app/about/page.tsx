@@ -219,7 +219,7 @@ export default async function AboutPage() {
       </section>
       <hr className="rule-bleed" />
 
-      {/* The people behind it: Noah, who founded and runs it, Jon and Owen.
+      {/* The people behind it: Noah, who founded and runs it, Jon, Owen and Evan.
           On wider screens each photo starts level with the name, the role
           sitting above the name in the text column; on phones the photo
           comes first, then role, name and blurb. */}
@@ -285,6 +285,24 @@ export default async function AboutPage() {
           <div className="sm:col-start-2 sm:row-start-2">
             <h3 className="h3">Owen Yang</h3>
             <p className="mt-2 max-w-[52ch] text-inkSoft">{t("about.owen.p")}</p>
+          </div>
+        </div>
+
+        <div className="grid items-start sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/evan.jpg"
+            alt="Evan Lian"
+            width={144}
+            height={144}
+            loading="lazy"
+            decoding="async"
+            className="h-36 w-36 rounded-sm object-cover ring-1 ring-rule sm:col-start-1 sm:row-start-2"
+          />
+          <p className="eyebrow mb-2 mt-6 sm:col-start-2 sm:row-start-1 sm:mt-0">{t("about.editor")}</p>
+          <div className="sm:col-start-2 sm:row-start-2">
+            <h3 className="h3">Evan Lian</h3>
+            <p className="mt-2 max-w-[52ch] text-inkSoft">{t("about.evan.p")}</p>
           </div>
         </div>
       </section>

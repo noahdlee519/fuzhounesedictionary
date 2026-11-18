@@ -221,6 +221,7 @@ const en = {
   "about.dev.p": "Noah is a recent graduate of the University of Chicago where he studied history, geography, and law. He started this dictionary because he wanted to preserve the language that his mother's side of the family speaks. Since 2021, he has been working on the Fuzhounese dictionary project and welcomes any and all messages about it.",
   "about.jon.p": "Jon is from Kennett Square, Pennsylvania and is a student attending Princeton University where he studies Computer Science. He grew up in a Fuzhounese household, hearing the language from his parents and grandparents. In his free time, he loves traveling, running, learning languages, and hanging out with his friends and family.",
   "about.owen.p": "Owen is from Elizabethton, Tennessee, and is a freshman at Johns Hopkins University, double majoring in Public Health and Economics. His family is from 亭江镇 (Tíngjiāng Zhèn) in 台江 (Táijiāng). He runs, sings, and plays piano in his free time.",
+  "about.evan.p": "Evan is an undergraduate student majoring in Biology at Johns Hopkins University. Born in New York City and raised in 闽侯 (Mǐnhóu), China, he grew up in a traditional Fuzhounese household and often translated English and Mandarin for his grandparents. In his free time, he enjoys music composition and Chinese literature.",
 } as const;
 
 export type Key = keyof typeof en;
@@ -439,6 +440,7 @@ const zh: Record<Key, string> = {
   "about.dev.p": "Noah 剛從芝加哥大學畢業，主修歷史、地理和法律。他創辦這部辭典，是想保存他母親那邊的家人所講的語言。自 2021 年起，他一直投入福州話辭典計畫，歡迎任何相關的來信。",
   "about.jon.p": "Jon 來自賓夕法尼亞州的肯尼特廣場（Kennett Square），目前就讀普林斯頓大學，主修電腦科學。他在講福州話的家庭長大，從小聽父母和祖父母講這種語言。閒暇時，他喜歡旅行、跑步、學語言，以及和朋友家人相處。",
   "about.owen.p": "Owen 來自田納西州的伊麗莎白頓（Elizabethton），目前是約翰霍普金斯大學一年級學生，雙主修公共衛生與經濟學。他的家族來自台江的亭江鎮。閒暇時，他喜歡跑步、唱歌和彈鋼琴。",
+  "about.evan.p": "Evan 是約翰霍普金斯大學的大學部學生，主修生物學。他在紐約市出生，在中國閩侯長大，成長於傳統的福州話家庭，常常為祖父母翻譯英語和普通話。閒暇時，他喜歡作曲和閱讀中國文學。",
 };
 
 const TABLES: Record<Lang, Record<Key, string>> = { en, zh };
