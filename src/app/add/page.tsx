@@ -7,6 +7,7 @@ import ContributeTabs from "@/components/ContributeTabs";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { pick } from "@/lib/i18n";
+import { originArea } from "@/lib/origins";
 
 export const dynamic = "force-dynamic";
 
@@ -85,8 +86,11 @@ export default async function SubmitPage({
     .select("origin_area, origin_locality, is_editor")
     .eq("id", user.id)
     .maybeSingle();
-  const originArea = profile?.origin_area ?? "";
-  const originLocality = profile?.origin_locality ?? "";
+  // "I don't speak Fuzhounese" or "Not sure" on the profile is no place to
+  // offer as the word's: the form starts at "Not specified".
+  const place = originArea(profile?.origin_area);
+  const defaultArea = place ? place.code : "";
+  const originLocality = place ? profile?.origin_locality ?? "" : "";
 
   return (
     <div className="space-y-6">
@@ -104,7 +108,7 @@ export default async function SubmitPage({
         userId={user.id}
         isEditor={Boolean(profile?.is_editor)}
         initialRomanization={searchParams.romanization ?? ""}
-        defaultOriginArea={originArea}
+        defaultOriginArea={defaultArea}
         defaultOriginLocality={originLocality}
       />
     </div>

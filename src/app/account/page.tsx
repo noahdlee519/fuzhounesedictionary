@@ -559,31 +559,10 @@ export default async function AccountPage({
           <OriginPlaceFields
             area={profile?.origin_area ?? ""}
             locality={profile?.origin_locality ?? ""}
+            precision={precision}
             labelCls={labelCls}
             inputCls={inputCls}
           />
-
-          <fieldset className="space-y-2">
-            <legend className={labelCls}>{L("What may we show publicly?", "可以公開顯示哪些資訊？")}</legend>
-            {[
-              ["area", L("County or district only", "只顯示縣或區"), L("e.g. “Changle 長樂”. The village is not stored.", "例如「Changle 長樂」。不儲存鄉鎮／村。")],
-              ["locality", L("County and village", "顯示縣／區和鄉鎮／村"), L("e.g. “Jinfeng, Changle 長樂”.", "例如「Jinfeng, Changle 長樂」。")],
-            ].map(([value, title, note]) => (
-              <label key={value} className="flex items-start gap-3">
-                <input
-                  type="radio"
-                  name="origin_precision"
-                  value={value}
-                  defaultChecked={precision === value}
-                  className="mt-1.5 accent-lacquer"
-                />
-                <span className="text-sm">
-                  <span className="font-medium">{title}</span>
-                  <span className="block text-inkFaint">{note}</span>
-                </span>
-              </label>
-            ))}
-          </fieldset>
 
           {publicLine && (
             <p className="text-sm text-inkSoft">

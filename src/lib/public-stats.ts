@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import { originArea } from "@/lib/origins";
 
 /* Two numbers every visitor asks for and no visitor changes: how many words
    the dictionary has, and how many entries each filter chip on /learn would
@@ -140,7 +141,12 @@ export const missionTally = unstable_cache(
     const perDistrict = new Map<string, number>();
     // area code -> the towns named in it ("" when a row gives the area alone)
     const places = new Map<string, Set<string>>();
-    const addPlace = (area: string | null, locality: string | null) => {
+    // Only places: "I don't speak Fuzhounese" and "Not sure" (origins.ts)
+    // are answers, not places, so they count as neither a district nor a
+    // location, and get no first recordings.
+    const place = (area: string | null) => (area && originArea(area) ? area : null);
+    const addPlace = (code: string | null, locality: string | null) => {
+      const area = place(code);
       if (!area) return;
       const town = (locality ?? "").trim().toLowerCase().replace(/\s+/g, " ");
       if (!places.has(area)) places.set(area, new Set());
@@ -161,10 +167,10 @@ export const missionTally = unstable_cache(
       for (const r of (data ?? []) as any[]) {
         recordings += 1;
         voiced.add(r.entry_id);
-        if (r.origin_area) perDistrict.set(r.origin_area, (perDistrict.get(r.origin_area) ?? 0) + 1);
+        if (place(r.origin_area)) perDistrict.set(r.origin_area, (perDistrict.get(r.origin_area) ?? 0) + 1);
         addPlace(r.origin_area, r.origin_locality);
         const e = earliest.get(r.entry_id);
-        if (!e || r.created_at < e.at) earliest.set(r.entry_id, { at: r.created_at, area: r.origin_area });
+        if (!e || r.created_at < e.at) earliest.set(r.entry_id, { at: r.created_at, area: place(r.origin_area) });
       }
       if (!data || data.length < 1000) break;
     }

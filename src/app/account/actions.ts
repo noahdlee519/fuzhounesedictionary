@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { AUDIO_BUCKET, AVATAR_BUCKET } from "@/lib/constants";
-import { ORIGIN_AREA_CODES } from "@/lib/origins";
+import { PROFILE_ORIGIN_CODES, isOriginAnswer } from "@/lib/origins";
 import { MAX_RECORDING_NOTE } from "@/lib/constants";
 import { localPath } from "@/lib/local-path";
 
@@ -27,8 +27,9 @@ export async function saveOrigin(formData: FormData): Promise<{ ok: boolean }> {
   if (!user) return { ok: false };
 
   const areaRaw = String(formData.get("origin_area") ?? "").trim();
-  if (!ORIGIN_AREA_CODES.includes(areaRaw)) return { ok: false };
-  const locality = String(formData.get("origin_locality") ?? "").trim().slice(0, 120);
+  if (!PROFILE_ORIGIN_CODES.includes(areaRaw)) return { ok: false };
+  // "I don't speak Fuzhounese" and "Not sure" have no village to keep.
+  const locality = isOriginAnswer(areaRaw) ? "" : String(formData.get("origin_locality") ?? "").trim().slice(0, 120);
   const precisionRaw = String(formData.get("origin_precision") ?? "area");
   const precision = PUBLIC_PRECISIONS.includes(precisionRaw) ? precisionRaw : "area";
 
@@ -55,8 +56,8 @@ export async function saveProfile(formData: FormData) {
 
   const displayName = String(formData.get("display_name") ?? "").trim().slice(0, 80);
   const areaRaw = String(formData.get("origin_area") ?? "").trim();
-  const area = ORIGIN_AREA_CODES.includes(areaRaw) ? areaRaw : "";
-  const locality = String(formData.get("origin_locality") ?? "").trim().slice(0, 120);
+  const area = PROFILE_ORIGIN_CODES.includes(areaRaw) ? areaRaw : "";
+  const locality = isOriginAnswer(area) ? "" : String(formData.get("origin_locality") ?? "").trim().slice(0, 120);
 
   // Where their Fuzhounese is from is required (Noah, 26 Sep 2026), so the
   // choices are how much of it to show: the county, or the county and village.

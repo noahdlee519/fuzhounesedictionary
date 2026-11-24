@@ -42,6 +42,28 @@ export const ORIGIN_AREAS: OriginArea[] = [
 
 export const ORIGIN_AREA_CODES: string[] = ORIGIN_AREAS.map((a) => a.code);
 
+/* Answers to "Where is your Fuzhounese from?" that are not a place (Noah,
+   24 Nov 2026): someone who does not speak it — a learner, or a grandchild
+   recording a grandparent — and someone who does not know. They count as an
+   answer (the prompt goes away and they can contribute), but they are not
+   places: originArea() and formatOrigin() return null for them, so nothing
+   shows beside their recordings or on their profile, and the stats, maps,
+   filters and feeds leave them out. Like the area codes, they are stored. */
+export const ORIGIN_ANSWERS = [
+  { code: "no_fuzhounese", label: "I don't speak Fuzhounese", zh: "我不會講福州話" },
+  { code: "not_sure", label: "Not sure", zh: "不確定" },
+] as const;
+
+const ANSWER_CODES: string[] = ORIGIN_ANSWERS.map((a) => a.code);
+
+/** Every value a profile's origin may hold: a place, or one of the answers above. */
+export const PROFILE_ORIGIN_CODES: string[] = [...ANSWER_CODES, ...ORIGIN_AREA_CODES];
+
+/** True for "I don't speak Fuzhounese" and "Not sure". */
+export function isOriginAnswer(code: string | null | undefined): boolean {
+  return Boolean(code && ANSWER_CODES.includes(code));
+}
+
 export const ORIGIN_GROUPS: string[] = Array.from(new Set(ORIGIN_AREAS.map((a) => a.group)));
 
 export function originArea(code: string | null | undefined): OriginArea | null {

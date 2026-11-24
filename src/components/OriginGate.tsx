@@ -24,6 +24,9 @@ import { useL } from "./LangProvider";
    — read useNeedsOrigin() and wait until it is false, which it becomes when
    the answer is saved and the page refreshes.
 
+   "I don't speak Fuzhounese" and "Not sure" are answers too (Noah, 24 Nov
+   2026; see OriginPlaceFields).
+
    The database refuses a contribution from an account with no origin as
    well (supabase/origin_required.sql), so this cannot be skipped by going
    around the page. */
@@ -103,24 +106,6 @@ function OriginPrompt() {
         </div>
 
         <OriginPlaceFields area="" locality="" labelCls="field-label" inputCls="field-input" />
-
-        <fieldset className="space-y-2">
-          <legend className="field-label">{L("What may we show publicly?", "可以公開顯示哪些資訊？")}</legend>
-          <label className="flex items-start gap-3">
-            <input type="radio" name="origin_precision" value="area" defaultChecked className="mt-1.5 accent-lacquer" />
-            <span className="text-sm">
-              <span className="font-medium">{L("County or district only", "只顯示縣或區")}</span>
-              <span className="block text-inkFaint">{L("e.g. “Changle 長樂”. The village is not stored.", "例如「Changle 長樂」。不儲存鄉鎮／村。")}</span>
-            </span>
-          </label>
-          <label className="flex items-start gap-3">
-            <input type="radio" name="origin_precision" value="locality" className="mt-1.5 accent-lacquer" />
-            <span className="text-sm">
-              <span className="font-medium">{L("County and village", "顯示縣／區和鄉鎮／村")}</span>
-              <span className="block text-inkFaint">{L("e.g. “Jinfeng, Changle 長樂”.", "例如「Jinfeng, Changle 長樂」。")}</span>
-            </span>
-          </label>
-        </fieldset>
 
         <p className="text-xs leading-snug text-inkFaint">
           {L("Shown on your profile and beside your recordings. You can change it on your account page at any time. ", "會顯示在你的個人頁面和你的錄音旁邊。你隨時可以在帳號頁面修改。")}
