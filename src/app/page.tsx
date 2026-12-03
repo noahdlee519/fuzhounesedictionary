@@ -23,6 +23,9 @@ import Avatar from "@/components/Avatar";
 import { posText } from "@/lib/pos";
 import InfoTip from "@/components/InfoTip";
 import { romText } from "@/lib/rom";
+import { recordSearch } from "@/lib/search-analytics";
+import { waitUntil } from "@vercel/functions";
+
 
 export const dynamic = "force-dynamic";
 
@@ -109,12 +112,18 @@ function ResultRow({ r, recordings, L }: { r: SearchRow; recordings: number; L: 
 export default async function Home({
   searchParams,
 }: {
-  searchParams: { q?: string; auth_error?: string; deleted?: string };
+  searchParams: {
+    q?: string;
+    search_id?: string;
+    auth_error?: string;
+    deleted?: string;
+  };
 }) {
   // Capped: no word or question needs more, and an address carrying a
   // multi-kilobyte ?q= would otherwise go whole into the fuzzy search on
   // every load, a cheap way to make the database work hard (audit, 26 Oct 2026).
   const q = (searchParams.q ?? "").trim().slice(0, 100);
+  const searchId = searchParams.search_id;
   const supabase = createClient();
   const { user, profile } = await getSessionUser();
   const isEditorView = Boolean(profile?.is_editor);
@@ -156,6 +165,7 @@ export default async function Home({
 
   /* ---------------------------------------------------------------- results */
   if (q) {
+    const searchStarted = performance.now();
     let rows: SearchRow[] = [];
     let counts = new Map<string, number>();
     let people: ContributorHit[] = [];
@@ -182,9 +192,27 @@ export default async function Home({
       if (safe) rows = rows.filter((r) => !isExplicit(r.short_gloss));
       people = found;
       counts = await recordingCounts(supabase, rows.map((r) => r.id));
-    } catch {
+    } catch (error) {
+      console.error("Dictionary search failed:", error);
       errored = true;
     }
+    // Record analytics only when the search succeeds.
+    if (!errored && searchId && /^[0-9a-f-]{36}$/i.test(searchId)) {
+  const latencyMs = Math.round(performance.now() - searchStarted);
+
+  const usedFuzzy = rows.length > 0 && rows.every((r) => r.fuzzy);
+
+  waitUntil(
+    recordSearch({
+      searchId,
+      query: q,
+      resultCount: rows.length,
+      usedFuzzy,
+      latencyMs,
+    })
+  );
+}
+
     /* Nothing found at all. The assistant is unfolded for someone signed in,
        where asking in words is the obvious next move; signed out it stays
        folded, because the panel is a long pitch that would bury the note
